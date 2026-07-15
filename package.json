@@ -2,12 +2,44 @@
   "name": "textractor",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "private":true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build":"nx run-many -t build",
+    "test":"nx run-many -t test",
+    "format":"prettier --write .",
+    "format:check":"prettier --check .",
+    "lint":"eslint . --max-warnings=0",
+    "lint:fix":"eslint . --fix",
+    "lint:sherif":"sherif",
+    "lint:knip":"knip",
+    "lint:fs":"ls-lint",
+    "lint-types":"tsc --noEmit",
+    "lint:publint":"nx run-many -t lint-publint",
+    "lint:attw":"nx run-many -t lint:attw",
+    "docs":"typedoc --options typedoc.json",
+    "validate-all":"pnpm format:check && pnpm lint:fs && pnpm lint && pnpm lint:fix && pnpm lint:sherif && pnpm lint:knip && pnpm lint:types && pnpm build && pnpm lint:publint && pnpm lint:attw && pnpm test && pnpm docs",
+    "release":"changeset publish"
   },
   "keywords": [],
-  "author": "",
+  "author": "harsha",
   "license": "ISC",
-  "packageManager": "pnpm@10.33.2"
+  "type":"module",
+  "packageManager": "pnpm@11.5.0",
+  "devDependencies": {
+    "@changesets/cli": "^2.31.0",
+    "@eslint/js": "^10.0.1",
+    "@ls-lint/ls-lint": "^2.3.1",
+    "@total-typescript/ts-reset": "^0.6.1",
+    "eslint": "^10.4.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-perfectionist": "^5.9.0",
+    "knip": "^6.15.0",
+    "nx": "^22.7.5",
+    "prettier": "^3.8.3",
+    "sherif": "^1.11.1",
+    "typedoc": "^0.28.19",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.60.0",
+    "vitest": "^4.1.8"
+  }
 }

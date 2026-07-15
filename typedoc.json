@@ -1,0 +1,13 @@
+{
+    "entryPoints": [
+        "packages/textractor-/index.ts",
+        "packages/textractor-plugin/index.ts"
+    ],
+    "out": "docs",
+    "validation": {
+        "notExported": true,
+        "invalidLink": true,
+        "notDocumented": true
+    },
+    "treatWarningAsErrors": true
+}

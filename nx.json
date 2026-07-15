@@ -1,0 +1,19 @@
+{
+    "$schema": "./node_modules/nx/schemas/nx-schema.json",
+    "targetDefaults":{
+        "build":{
+            "dependsOn":["^build"],
+            "outputs":["{projectRoot}/dist"]
+        },
+        "test":{
+            "dependsOn":["build"]
+        },
+        "lint:publint":{
+            "dependsOn":["build"]
+        },
+        "lint:attw":{
+            "dependsOn":["build"]
+        }
+    },
+    "cacheDirectory":".nx/cache"
+}

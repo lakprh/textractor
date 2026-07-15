@@ -2,9 +2,28 @@
   "name": "@laphkr/textractor-plugin",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "type":"module",
+  "exports":{
+    ".":{
+      "types":"./dist/index.d.ts",
+      "import":"./dist/index.js",
+      "require":"./dist/index.cjs",
+      "default":"./dist/index.js"
+    }
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build":"tsdown --index.ts --format esm,cjs --dts",
+    "lint:publint":"publint",
+    "lint:attw":"attw --pack ."
+  },
+  "dependencies": {
+    "unplugin":"^1.10.0",
+    "textractor-core":"workspace:*"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.17.0",
+    "publint": "^0.2.0",
+    "tsdown": "^0.5.0"
   },
   "keywords": [],
   "author": "",
